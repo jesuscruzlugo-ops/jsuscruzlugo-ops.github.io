@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gray Feymann | Ciencia, Tecnología e Innovación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Sora:wght@100;300;400;600&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #0055FF;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            letter-spacing: -0.02em;
+        }
+
+        .font-scientific {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .logo-font {
+            font-family: 'Playfair Display SC', serif;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-item {
+            position: relative;
+            padding-bottom: 2px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--brand-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover { color: var(--brand-blue); }
+        .nav-item:hover::after { width: 100%; }
+        
+        .content-card {
+            border-left: 1px solid #f0f0f0;
+            padding-left: 2rem;
+            transition: all 0.4s ease;
+        }
+        
+        .content-card:hover {
+            border-left-color: var(--brand-blue);
+            background-color: #fcfdff;
+        }
+
+        .img-minimal {
+            filter: grayscale(100%) contrast(1.1);
+            transition: all 0.6s ease;
+        }
+        
+        .img-minimal:hover {
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .project-tag {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--brand-blue);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .text-brand { color: var(--brand-blue); }
+
+        section {
+            padding-top: 80px;
+            padding-bottom: 80px;
+            scroll-margin-top: 100px;
+        }
+
+        .policy-card {
+            border: 1px solid #f0f0f0;
+            padding: 2.5rem;
+            transition: border-color 0.3s ease;
+        }
+        .policy-card:hover {
+            border-color: var(--brand-blue);
+        }
+
+        #header {
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #header.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="fixed top-0 left-0 w-full bg-transparent z-50">
+        <div class="w-full pl-8 pr-4 sm:pl-10 sm:pr-6 md:pl-12 md:pr-8 py-3 flex flex-row justify-between items-center">
+            <a href="#inicio" class="flex items-center justify-start shrink-0">
+                <img src="./img/logo.png" alt="Gray Feymann Logo" class="w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px] lg:max-w-[500px] xl:max-w-[560px] object-contain block select-none transition-all duration-300" />
+            </a>
+
+            <button id="menuBtn" class="md:hidden flex flex-col justify-center items-center gap-1.5 p-2">
+                <span class="w-6 h-[2px] bg-gray-800"></span>
+                <span class="w-6 h-[2px] bg-gray-800"></span>
+                <span class="w-6 h-[2px] bg-gray-800"></span>
+            </button>
+
+            <nav id="navDesktop" class="hidden md:flex gap-x-4 lg:gap-x-6 text-sm sm:text-base font-medium shrink-0">
+                <a href="#inicio" class="nav-item px-2 hover:text-brand transition">Inicio</a>
+                <a href="#informacion" class="nav-item px-2 hover:text-brand transition">Información</a>
+                <a href="#nosotros" class="nav-item px-2 hover:text-brand transition">Nosotros</a>
+                <a href="#politicas" class="nav-item px-2 hover:text-brand transition">Políticas</a>
+                <a href="#proyectos" class="nav-item px-2 hover:text-brand transition">Proyectos</a>
+                <a href="#contacto" class="nav-item px-2 hover:text-brand transition">Contacto</a>
+            </nav>
+        </div>
+
+        <nav id="navMobile" class="md:hidden hidden flex-col gap-4 px-8 py-6 bg-white border-t border-gray-100 text-base font-medium">
+            <a href="#inicio" class="py-2">Inicio</a>
+            <a href="#informacion" class="py-2">Información</a>
+            <a href="#nosotros" class="py-2">Nosotros</a>
+            <a href="#politicas" class="py-2">Políticas</a>
+            <a href="#proyectos" class="py-2">Proyectos</a>
+            <a href="#contacto" class="py-2">Contacto</a>
+        </nav>
+    </header>
+
+    <main class="px-8 max-w-7xl mx-auto pt-24">
+        
+        <section id="inicio" class="min-h-[90vh] flex flex-col justify-center">
+            <div class="max-w-5xl">
+                <div class="mb-6 flex items-center gap-4">
+                    <span class="h-[1px] w-12 bg-brand"></span>
+                    <span class="text-[10px] uppercase tracking-[0.4em] text-brand font-semibold">Avance Humano Potencial</span>
+                </div>
+                <h2 class="text-6xl md:text-8xl font-light leading-[0.95] mb-12 tracking-tighter font-scientific">
+                    Arquitectura <span class="text-brand font-normal italic">Molecular</span> <br> 
+                    & Futuro Humano.
+                </h2>
+                <div class="grid md:grid-cols-12 gap-12 items-start">
+                    <div class="md:col-span-7">
+                        <p class="text-xl md:text-2xl text-gray-400 font-light leading-relaxed font-scientific border-l-2 border-gray-100 pl-8">
+                            Desarrollamos tecnología de vanguardia donde la biología y la ingeniería convergen. Nuestra misión es decodificar los desafíos más complejos de la salud global mediante la innovación disruptiva.
+                        </p>
+                    </div>
+                    <div class="md:col-span-5 flex flex-col gap-6">
+                        <div class="group cursor-default">
+                            <p class="text-[9px] uppercase tracking-widest text-brand font-bold mb-1">Estrategia 2026</p>
+                            <p class="text-sm text-gray-600 font-scientific leading-snug">Optimización de interfaces neuronales para el tratamiento del Parkinson.</p>
+                        </div>
+                        <div class="group cursor-default">
+                            <p class="text-[9px] uppercase tracking-widest text-brand font-bold mb-1">Compromiso Ético</p>
+                            <p class="text-sm text-gray-600 font-scientific leading-snug">Transparencia absoluta en procesos de validación preclínica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-20 relative overflow-hidden group">
+                <div class="absolute inset-0 bg-brand/5 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                <img src="./img/image1.jpg" alt="Entorno de alta precisión" class="w-full h-[60vh] object-cover img-minimal rounded-sm transform group-hover:scale-105 transition-transform duration-[2s]">
+                <div class="absolute bottom-8 left-8 z-20">
+                    <p class="text-[10px] text-white bg-black/50 backdrop-blur-md px-4 py-2 uppercase tracking-widest">Entorno de alta precisión</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="informacion">
+            <div class="grid md:grid-cols-12 gap-16">
+                <div class="md:col-span-4">
+                    <h2 class="text-4xl font-light tracking-tight">Investigación <br><span class="text-brand">& Desarrollo</span></h2>
+                </div>
+                <div class="md:col-span-8 space-y-12">
+                    <p class="text-2xl font-light leading-relaxed text-gray-800">
+                        Nuestra infraestructura está diseñada para facilitar la convergencia entre disciplinas científicas, acelerando el ciclo de descubrimiento.
+                    </p>
+                    <div class="grid md:grid-cols-1 gap-6 pt-8">
+                        <div class="content-card">
+                            <h4 class="font-semibold mb-2 text-brand text-sm">Laboratorios de Biotecnología</h4>
+                            <p class="text-sm text-gray-500 font-light leading-relaxed">Sistemas enzimáticos y edición genómica para la sostenibilidad global.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4 class="font-semibold mb-2 text-brand text-sm">División Farmacéutica</h4>
+                            <p class="text-sm text-gray-500 font-light leading-relaxed">Desarrollo de neuro-fármacos basados en síntesis de compuestos naturales.</p>
+                        </div>
+                        <div class="content-card">
+                            <h4 class="font-semibold mb-2 text-brand text-sm">Centro de Ingeniería Biomédica</h4>
+                            <p class="text-sm text-gray-500 font-light leading-relaxed">Diseño de interfaces biónicas y sistemas de asistencia motorizados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="bg-[#f9f9f9] -mx-8 px-8" style="background-color: rgb(233, 233, 233);">
+           <div class="max-w-7xl mx-auto py-12">
+                <h2 class="text-xs uppercase tracking-[0.5em] text-gray-400 mb-10">Misión y Visión</h2>
+                <div class="grid md:grid-cols-2 gap-20">
+                    <p class="text-3xl font-light leading-snug">
+                        Fundada sobre el principio de la <span class="text-brand italic">excelencia científica</span>, Gray Feymann busca ser el referente global en bio-innovación.
+                    </p>
+                    <div class="space-y-6 text-gray-500 font-light leading-relaxed">
+                        <p>
+                            Nuestro enfoque no es lineal; es circular. Aprendemos de la naturaleza para aplicarla a la tecnología. Cada proyecto está blindado por una <span class="text-brand font-normal">ética inquebrantable</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="politicas">
+            <div class="mb-20">
+                <h2 class="text-xs uppercase tracking-[0.5em] text-gray-400 mb-4">Marco Operativo</h2>
+                <h3 class="text-4xl font-light tracking-tight">Nuestras <span class="text-brand">Políticas</span></h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="policy-card">
+                    <div class="w-10 h-10 bg-blue-50 flex items-center justify-center mb-6 text-brand font-bold text-lg italic">01</div>
+                    <h4 class="text-sm font-bold uppercase tracking-widest mb-4">Ética en Bioingeniería</h4>
+                    <p class="text-xs text-gray-500 leading-loose font-scientific">Todo protocolo de investigación se rige por los estándares de la Declaración de Helsinki, priorizando el bienestar humano sobre el avance técnico.</p>
+                </div>
+                <div class="policy-card">
+                    <div class="w-10 h-10 bg-blue-50 flex items-center justify-center mb-6 text-brand font-bold text-lg italic">02</div>
+                    <h4 class="text-sm font-bold uppercase tracking-widest mb-4">Propiedad Intelectual</h4>
+                    <p class="text-xs text-gray-500 leading-loose font-scientific">Fomentamos un ecosistema de patentes abierto para colaboraciones académicas, protegiendo la innovación comercial de manera estratégica.</p>
+                </div>
+                <div class="policy-card">
+                    <div class="w-10 h-10 bg-blue-50 flex items-center justify-center mb-6 text-brand font-bold text-lg italic">03</div>
+                    <h4 class="text-sm font-bold uppercase tracking-widest mb-4">Sostenibilidad Molecular</h4>
+                    <p class="text-xs text-gray-500 leading-loose font-scientific">Reducción del 100% en desechos químicos mediante procesos de síntesis verde y bio-remediación en todos nuestros laboratorios.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos">
+            <div class="flex flex-col sm:flex-row justify-between items-baseline mb-20 border-b border-gray-100 pb-10 gap-4">
+                <h2 class="text-3xl font-light tracking-tight">Proyectos <span class="text-brand">Activos</span></h2>
+            </div>
+
+            <div class="space-y-40">
+                <div class="flex flex-col md:flex-row gap-20 items-center project-item" data-title="Prótesis Biónicas Parkinson">
+                    <div class="w-full md:w-1/2">
+                        <span class="project-tag">Ingeniería Biomédica</span>
+                        <h3 class="text-3xl font-light mb-6">Prótesis Biónicas Parkinson</h3>
+                        <p class="text-gray-500 font-light leading-relaxed mb-10">
+                            Dispositivos inteligentes que detectan el temblor en tiempo real y aplican una fuerza compensatoria para estabilizar el movimiento motor.
+                        </p>
+                        <div class="text-[9px] font-bold text-brand py-2 px-4 border border-blue-100 inline-block rounded-full uppercase tracking-tighter">Estado: Validación Clínica</div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <img src="./img/image2.png" alt="Prótesis Biomédica" class="w-full h-72 object-cover img-minimal rounded-sm">
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse gap-20 items-center project-item" data-title="Neuro-Fármaco Natural">
+                    <div class="w-full md:w-1/2">
+                        <span class="project-tag">Farmacéutica</span>
+                        <h3 class="text-3xl font-light mb-6">Neuro-Fármaco Natural</h3>
+                        <p class="text-gray-500 font-light leading-relaxed mb-10">
+                            Moléculas aisladas de extractos botánicos que actúan sobre receptores dopaminérgicos para mitigar síntomas de la esquizofrenia.
+                        </p>
+                        <div class="text-[9px] font-bold text-brand py-2 px-4 border border-blue-100 inline-block rounded-full uppercase tracking-tighter">Estado: Fase II Preclínica</div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1200" alt="Investigación Molecular" class="w-full h-72 object-cover img-minimal rounded-sm">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="mb-20">
+            <div class="grid md:grid-cols-2 gap-24">
+                <div class="space-y-12">
+                    <h2 class="text-5xl font-light tracking-tight">Colabore con <span class="italic text-brand">nosotros</span>.</h2>
+                    <p class="text-gray-400 font-light text-lg">Impulsamos el progreso mediante alianzas estratégicas.</p>
+                </div>
+
+                <div class="space-y-12">
+                    <div class="group cursor-pointer">
+                        <p class="text-[9px] uppercase tracking-[0.3em] text-brand font-bold mb-3">Enlace Directo</p>
+                        <a href="mailto:grayfeymann@hotmail.com" class="text-2xl font-light border-b border-gray-100 group-hover:border-brand transition-all pb-2 inline-block">grayfeymann@hotmail.com</a>
+                    </div>
+                    <div class="group">
+                        <p class="text-[9px] uppercase tracking-[0.3em] text-brand font-bold mb-3">Sede de Operaciones</p>
+                        <p class="text-xl font-light text-gray-600">Futuras Instalaciones: Pachuca de Soto, Hgo., México</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-gray-100 py-16 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-[9px] text-gray-400 uppercase tracking-[0.3em] gap-4">
+            <p>© 2025 <span class="logo-font text-brand font-bold">GRAY FEYMANN</span></p>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-brand">Privacidad</a>
+                <a href="#" class="hover:text-brand">Términos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById("header");
+        const menuBtn = document.getElementById('menuBtn');
+        const navMobile = document.getElementById('navMobile');
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 50) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        });
+
+        if (menuBtn && navMobile) {
+            menuBtn.addEventListener('click', () => {
+                navMobile.classList.toggle('hidden');
+                navMobile.classList.toggle('flex');
+            });
+
+            navMobile.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMobile.classList.add('hidden');
+                    navMobile.classList.remove('flex');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
